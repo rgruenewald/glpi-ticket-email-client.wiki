@@ -1,32 +1,38 @@
 # Troubleshooting
 
-[Home](https://github.com/rgruenewald/glpi-ticket-email-client/wiki/Home) · [Deutsch](https://github.com/rgruenewald/glpi-ticket-email-client/wiki/Fehlerbehebung-DE) · [Administrator guide](https://github.com/rgruenewald/glpi-ticket-email-client/wiki/Administrator-Guide-EN)
+[Home](https://github.com/rgruenewald/glpi-plugins/wiki/Home) · [Deutsch](https://github.com/rgruenewald/glpi-plugins/wiki/Fehlerbehebung-DE) · [Administrator guide](https://github.com/rgruenewald/glpi-plugins/wiki/Administrator-Guide-EN)
 
 ## First: establish the delivery outcome
 
-Before retrying, check the ticket’s **Send log**, the audit detail and timeline. A browser error or missing followup is not proof that SMTP failed. Internal notes have no email-send audit row.
+Check both columns in the **Email delivery log**. A browser error or missing followup is not proof of SMTP failure. Internal notes have no delivery log entry.
 
-| Audit status | Meaning | Next step |
+| Delivery (SMTP) | Timeline | Next step |
 | --- | --- | --- |
-| `pending` | Durable send intent was written; no terminal result is recorded yet. | If it remains pending, investigate with an administrator before resending. |
-| `sent` | SMTP succeeded and post-send recording completed. | Check the recipient mailbox; do not resend just because a dialog looked stale. |
-| `failed` | The SMTP attempt failed. | Correct the cause and inspect the audit error before a deliberate retry. |
-| `sent_with_error` | SMTP succeeded, but a later step failed. | Inspect existing followup, documents and ticket status. Do not resend just to repair GLPI state. |
+| Unconfirmed | Pending | Investigate with an administrator before retrying. |
+| Failed | Not recorded | Inspect the delivery error and correct the cause. |
+| Sent | Recorded | The mail server accepted the email. If a status warning appeared, check the ticket status separately. |
+| Sent | Pending or Failed | **Do not resend.** Check the timeline and ticket documents. |
 
 SMTP success means the transport accepted the message, not guaranteed inbox delivery or a read receipt. After a crash, an interrupted request or an ambiguous transport result, reconcile with the mail system before a manual retry. Ticketmailer does not automatically retry partial failures.
 
+With **New email**, the ticket may already exist even if delivery never started. Check the ticket ID or search by subject and creation time first. Do not create another ticket while the outcome is uncertain. A missing log entry alone does not resolve the outcome.
+
 ## Reply action missing or access denied
 
-1. Confirm the plugin is enabled and compatible with GLPI 11.0.x / PHP ≥ 8.2.
-2. Confirm the active profile and entity, ticket read access, and GLPI’s native right to add a followup.
+1. Confirm the plugin is enabled and compatible with GLPI 12.0.x / PHP ≥ 8.3 plus GLPI host requirements.
+2. Check the central interface, ticket UPDATE on the active profile, entity access, permission to read and update this ticket, and permission to add a followup.
 3. Check entity/profile reply policy and global button visibility. A promoted or redirected native Answer may replace the separate entry point.
 4. Reload after permission or configuration changes. Changing visibility does not bypass rights.
 
 If **Solved** is disabled, check status-transition rights, required fields and whether the ticket is already solved or closed. Do not change profile rights merely to bypass a correct lifecycle restriction.
 
+## Create ticket opens email or blocks creation
+
+Check **Ticket creation** for the active entity and profile, not the reply policy. In **Ticketmailer only**, start from **Create ticket**, not a linked item or Kanban. Check the sender, To address and required **Ticket details**. If the template cannot be applied, ask an administrator to check the category and template. After an SMTP error look for the existing ticket before trying again.
+
 ## Form rejected before sending
 
-- **Invalid recipient:** use valid addresses and the documented separators. A malformed token rejects the whole request; it is not silently omitted.
+- **Invalid recipient:** use valid addresses and the documented separators. A malformed token rejects the whole request; it is not silently omitted. Limit To, CC and BCC to 50 entries combined.
 - **No recipient:** ticket replies accept To, CC or BCC. New conversations require a To recipient.
 - **Subject/body required:** provide a human subject and non-empty message. Hidden fields still need valid values.
 - **Followup source unavailable:** select an active source that permits followups, or clear the optional selection.
@@ -42,27 +48,27 @@ Do not post credentials, tokens, full customer messages or unredacted recipient 
 
 ## Message delivered, but ticket incomplete
 
-For `sent_with_error`, identify the failed step:
+Select the subject in the delivery log and check **Technical details**:
 
 - **Followup creation:** the message was sent even if no timeline entry exists.
-- **Document linking:** a followup may already exist. On current code after 2.6.1 its audit link is retained even when document linking fails.
+- **Document linking:** a followup may already exist. Since 2.6.2 its audit link is retained even when document linking fails.
 - **Status change:** delivery or note creation may have succeeded while the requested status transition did not. Inspect the current ticket status and lifecycle rights.
 
 Repair or document the missing GLPI state using normal authorized procedures. **Do not press Send again just to produce a followup, document link or status change.** For a new conversation, also check whether the new ticket already exists before starting another one.
 
 ## Sent attachment not offered in a later reply
 
-Check the installed version first. Release 2.6.1 predates the change that persists newly sent uploads as selectable ticket documents. Updating does not backfill old uploads. On code containing the fix, check document access, file readability and any `sent_with_error` audit result.
+Since 2.6.2, new uploads are saved as selectable ticket documents after sending. Upgrades do not backfill older uploads. Check document access, file readability and the followup link in the delivery log.
 
 ## Unexpected content, status or notifications
 
 - Check entity defaults and personal preferences for template, signature and Waiting.
-- Waiting may be preselected; clear it if the status should remain unchanged.
+- If **Waiting** is preselected, choose **Unchanged** to preserve the current status.
 - Without an explicit transition, 2.6.1 and later preserve status for replies and notes. Older code can behave differently.
-- Selecting a solution template inserts text. It is the Solved switch that requests the status change.
+- A solution template copies text to the clipboard. Paste it into the editor. Only **Status afterwards → Solved** requests the status change.
 - Email followups suppress native notification delivery. Internal notes can still trigger native private-followup notifications.
-- Full BCC visibility in the timeline and audit is intentional; see the [privacy policy](https://github.com/rgruenewald/glpi-ticket-email-client/wiki/Administrator-Guide-EN#privacy-retention-and-uninstall).
+- Full BCC visibility in the timeline and audit is intentional; see the [privacy policy](https://github.com/rgruenewald/glpi-plugins/wiki/Administrator-Guide-EN#privacy-retention-and-uninstall).
 
 ## Report a bug
 
-Include plugin/GLPI/PHP versions, active profile/entity context, reproduction steps with synthetic data, expected/actual result, audit ID/status and whether SMTP delivery occurred. Use [GitHub Issues](https://github.com/rgruenewald/glpi-ticket-email-client/issues). For security concerns, follow the [security policy](https://github.com/rgruenewald/glpi-ticket-email-client/blob/main/SECURITY.md) instead of publishing sensitive details.
+Include plugin/GLPI/PHP versions, active profile/entity context, reproduction steps with synthetic data, expected/actual result, audit ID/status and whether SMTP delivery occurred. Use [GitHub Issues](https://github.com/rgruenewald/glpi-plugins/issues). For security concerns, follow the [security policy](https://github.com/rgruenewald/glpi-plugins/blob/main/SECURITY.md) instead of publishing sensitive details.

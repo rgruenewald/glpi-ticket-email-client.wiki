@@ -1,14 +1,15 @@
 # Installation und Updates
 
-[Start](https://github.com/rgruenewald/glpi-ticket-email-client/wiki/Home) · [English](https://github.com/rgruenewald/glpi-ticket-email-client/wiki/Installation-EN) · [Administratorhandbuch](https://github.com/rgruenewald/glpi-ticket-email-client/wiki/Administratorhandbuch-DE)
+[Start](https://github.com/rgruenewald/glpi-plugins/wiki/Home) · [English](https://github.com/rgruenewald/glpi-plugins/wiki/Installation-EN) · [Administratorhandbuch](https://github.com/rgruenewald/glpi-plugins/wiki/Administratorhandbuch-DE)
 
 ## Voraussetzungen
 
-- GLPI **11.0.x**, PHP **ab 8.2**. Referenzumgebung ist GLPI 11.0.8; GLPI 11.1 wird nicht unterstützt.
+- Ticketmailer 3.x benötigt GLPI 12.0.x und eine von GLPI unterstützte PHP-Version ab 8.3. Für GLPI 11.0.x bleibt Ticketmailer 2.11.0 die letzte kompatible Version.
+- Sichern Sie Datenbank, Konfiguration, Plugin-Dateien und Dokumente. Deaktivieren Sie Ticketmailer unter GLPI 11. Aktualisieren Sie zuerst GLPI und PHP, danach das Plugin ohne Deinstallation. Prüfen Sie nach der Aktivierung die Einstellungen, das Versandprotokoll und den Zugriff auf Anhänge.
 - Eine funktionsfähige GLPI-Installation mit administrativ konfiguriertem SMTP-Versand.
 - Ein Backup der GLPI-Datenbank und Plugin-Dateien vor Installation oder Update.
 
-Für den Produktivbetrieb ein versioniertes [Release-Paket](https://github.com/rgruenewald/glpi-ticket-email-client/releases) verwenden, keinen Branch-Snapshot. Diese Seiten beschreiben auch unveröffentlichte Änderungen, die in den [Versionshinweisen](https://github.com/rgruenewald/glpi-ticket-email-client/wiki/Versionshinweise-DE) ausdrücklich gekennzeichnet sind.
+Für den Produktivbetrieb ein versioniertes [Release-Paket](https://github.com/rgruenewald/glpi-plugins/releases) verwenden, keinen Branch-Snapshot. Vergleichen Sie die installierte Version mit den [Versionshinweisen](https://github.com/rgruenewald/glpi-plugins/wiki/Versionshinweise-DE).
 
 ## 1. Paket installieren
 
@@ -39,7 +40,7 @@ Das Paket enthält die Laufzeitdateien und kompilierten Übersetzungen. Node.js,
 1. Als Administrator **Konfiguration → Plugins** öffnen.
 2. **GLPI Ticket Email Client** auswählen, **Installieren** und danach **Aktivieren** ausführen.
 3. Den E-Mail-Versand in den GLPI-Einstellungen konfigurieren. Ticketmailer hat keine eigene SMTP-Konfiguration.
-4. **Konfiguration → Allgemein → Ticket-E-Mail**, Entitätseinstellungen und Profilrechte anhand des [Administratorhandbuchs](https://github.com/rgruenewald/glpi-ticket-email-client/wiki/Administratorhandbuch-DE) prüfen.
+4. Plugin-Konfiguration, Entitätseinstellungen und Profilrechte anhand des [Administratorhandbuchs](https://github.com/rgruenewald/glpi-plugins/wiki/Administratorhandbuch-DE) prüfen.
 
 Die Menübezeichnungen hängen von der GLPI-Sprache ab. Fehlen nach einem Update übersetzte Texte, kann die übliche GLPI-Cache-Aktualisierung nötig sein.
 
@@ -47,18 +48,18 @@ Die Menübezeichnungen hängen von der GLPI-Sprache ab. Fehlen nach einem Update
 
 Ein synthetisches Ticket und ein kontrolliertes Testpostfach verwenden, keine Kundendaten.
 
-- Ein berechtigter Benutzer sieht die konfigurierte Antwortaktion. Ein Ticketleser ohne Folgeeintragsrecht darf nicht senden.
+- Mit einem Profil der zentralen Oberfläche prüfen: Eine Antwort erfordert Einheitszugriff, Lese- und Änderungsrechte am Ticket und das Recht für Folgeeinträge. Ohne Änderungsrecht darf Ticketmailer nicht senden.
 - To enthält anfangs die Anforderer, CC die Beobachter, BCC ist leer.
 - Genau eine Testnachricht senden und im Zielpostfach prüfen.
 - Den zugehörigen E-Mail-Folgeeintrag und das Versandprotokoll prüfen. Der E-Mail-Folgeeintrag darf keine zusätzliche native Benachrichtigung auslösen.
 - Bei verwendeten Statusschaltern die erlaubten Wechsel prüfen. Ohne gewählten Wechsel muss der Status erhalten bleiben.
-- Bei Versionen mit der Anhangskorrektur nach 2.6.1 prüfen, ob ein gesendeter Upload als Ticketdokument erscheint und in einer weiteren Antwort auswählbar ist.
+- Ab 2.6.2 prüfen, ob ein gesendeter Upload als Ticketdokument erscheint und in einer weiteren Antwort auswählbar ist.
 
 Interne Notizen verhalten sich anders: Native Benachrichtigungen für private Folgeeinträge können gelten. Ein Notiztest belegt daher nicht die Unterdrückung nativer Benachrichtigungen bei E-Mail-Antworten.
 
 ## Update
 
-1. [Versionshinweise](https://github.com/rgruenewald/glpi-ticket-email-client/wiki/Versionshinweise-DE) und [vollständiges Changelog](https://github.com/rgruenewald/glpi-ticket-email-client/blob/main/CHANGELOG.md) lesen.
+1. [Versionshinweise](https://github.com/rgruenewald/glpi-plugins/wiki/Versionshinweise-DE) und [vollständiges Changelog](https://github.com/rgruenewald/glpi-plugins/blob/main/plugins/ticketmailer/CHANGELOG.md) lesen.
 2. Datenbank und Plugin-Dateien sichern. Das Update so planen, dass niemand aus einem alten geöffneten Dialog sendet.
 3. Plugin deaktivieren, Dateien durch das neue Paket ersetzen und die Aktion **Aktualisieren** ausführen, falls GLPI sie anbietet.
 4. Plugin aktivieren, bei Bedarf den GLPI-Cache aktualisieren und die obigen Prüfungen wiederholen.
@@ -71,4 +72,4 @@ Deaktivieren beendet die UI-Integration, die Tabellen bleiben erhalten. Eine Dei
 
 ## Entwicklungsumgebung
 
-Für die Mitarbeit gibt es eine Docker-Umgebung mit SMTP-Sink. Siehe die gerenderte [Installationsanleitung im Repository](https://github.com/rgruenewald/glpi-ticket-email-client/blob/main/docs/INSTALLATION-DE.md) und [CONTRIBUTING](https://github.com/rgruenewald/glpi-ticket-email-client/blob/main/CONTRIBUTING.md). Diese Werkzeuge sind kein Produktiv-Deployment.
+Für die Mitarbeit gibt es eine Docker-Umgebung mit SMTP-Sink. Siehe die gerenderte [Installationsanleitung im Repository](https://github.com/rgruenewald/glpi-plugins/blob/main/plugins/ticketmailer/docs/INSTALLATION-DE.md) und [CONTRIBUTING](https://github.com/rgruenewald/glpi-plugins/blob/main/CONTRIBUTING.md). Diese Werkzeuge sind kein Produktiv-Deployment.
