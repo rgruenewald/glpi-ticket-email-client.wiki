@@ -1,8 +1,12 @@
 # Versionshinweise
 
-[Start](https://github.com/rgruenewald/glpi-plugins/wiki/Home) · [English](https://github.com/rgruenewald/glpi-plugins/wiki/Version-Notes-EN) · [Releases](https://github.com/rgruenewald/glpi-plugins/releases) · [Vollständiges Changelog](https://github.com/rgruenewald/glpi-plugins/blob/main/plugins/ticketmailer/CHANGELOG.md)
+[Start](https://github.com/rgruenewald/glpi-superpowers/wiki/Home) · [English](https://github.com/rgruenewald/glpi-superpowers/wiki/Version-Notes-EN) · [Releases](https://github.com/rgruenewald/glpi-superpowers/releases) · [Vollständiges Changelog](https://github.com/rgruenewald/glpi-superpowers/blob/main/plugins/ticketmailer/CHANGELOG.md)
 
 Diese Hinweise erklären die für Benutzer und Administratoren relevanten Änderungen seit dem bisherigen Wiki zu 2.4.0. Sie ersetzen weder Release-Pakete noch das vollständige Changelog. Vor der Nutzung unveröffentlichter Funktionen die tatsächlich installierte Version prüfen.
+
+## Noch nicht veröffentlicht: Antworten direkt im Ticket
+
+E-Mail und native private Notiz nutzen denselben Editorbereich, behalten aber getrennte Texte. Der Schalter für einheitliche Antworten und das öffentliche Speichern ohne Versand entfallen. Den Status wählen Sie getrennt. Für eine Lösung wählen Sie im E-Mail-Modus **Gelöst** statt einer eigenen Lösungsschaltfläche von Ticketmailer.
 
 ## 3.0.0: GLPI 12 erforderlich
 

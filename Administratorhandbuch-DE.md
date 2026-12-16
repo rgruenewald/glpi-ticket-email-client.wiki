@@ -1,6 +1,6 @@
 # Administratorhandbuch
 
-[Start](https://github.com/rgruenewald/glpi-plugins/wiki/Home) · [English](https://github.com/rgruenewald/glpi-plugins/wiki/Administrator-Guide-EN) · [Installation](https://github.com/rgruenewald/glpi-plugins/wiki/Installation-DE) · [Benutzerhandbuch](https://github.com/rgruenewald/glpi-plugins/wiki/Benutzerhandbuch-DE)
+[Start](https://github.com/rgruenewald/glpi-superpowers/wiki/Home) · [English](https://github.com/rgruenewald/glpi-superpowers/wiki/Administrator-Guide-EN) · [Installation](https://github.com/rgruenewald/glpi-superpowers/wiki/Installation-DE) · [Benutzerhandbuch](https://github.com/rgruenewald/glpi-superpowers/wiki/Benutzerhandbuch-DE)
 
 ## Umfang und Berechtigungen
 
@@ -18,7 +18,7 @@ Ein Wechsel der Absendereinheit lädt entitätsspezifische Vorgaben neu. Eingege
 
 ## Globale und entitätsspezifische Einstellungen
 
-Öffnen Sie die Plugin-Konfiguration über die GLPI-Pluginverwaltung. Speichern Sie Änderungen an **Antworten und Ticketverlauf**, Ticketaktionen und E-Mail-Dialog mit **Global speichern**. Unter **Vorlage je Einheit** speichern Sie jede Zuordnung einzeln. Mit **Von übergeordneter Einheit erben** übernehmen Sie die Vorlage der übergeordneten Einheit.
+Öffnen Sie die Plugin-Konfiguration über die GLPI-Pluginverwaltung. Speichern Sie Änderungen an **Antworten und Ticketverlauf**, Ticketaktionen und E-Mail-Editor mit **Global speichern**. Unter **Vorlage je Einheit** speichern Sie jede Zuordnung einzeln. Mit **Von übergeordneter Einheit erben** übernehmen Sie die Vorlage der übergeordneten Einheit.
 
 **Bearbeiten und speichern Sie jeweils nur einen Bereich.** Beim Speichern gehen ungespeicherte Änderungen in anderen Bereichen verloren.
 
@@ -54,6 +54,8 @@ Die Auswertung verwendet Ticketentität und aktives Profil. Vorrang hat die gena
 
 Ticketmailer ersetzt native Aktionen nur über die unterstützten GLPI-Erweiterungspunkte. Es ändert weder den GLPI-Kern noch blendet es die native Antwort per DOM oder CSS aus.
 
+E-Mail und interne Notiz öffnen sich ohne zusätzlichen Schalter oder weiteres Plugin im selben Bereich des Tickets. Die Texte bleiben getrennt. Ticketmailer speichert sie nicht als Entwürfe. Eine E-Mail braucht einen Empfänger. Öffentliches Speichern ohne Versand ist in Ticketmailer nicht möglich. Aufgabe und Dokument öffnen native GLPI-Formulare. Für native Aktionen einschließlich Lösung gelten die GLPI-Rechte.
+
 ## Vorlagen, Signaturen und Quelle des Folgeeintrags
 
 Antwort- und Lösungsvorlagen kopieren Text in die Zwischenablage. Die Auswahl ändert weder den Inhalt des E-Mail-Editors noch den Status.
@@ -75,7 +77,7 @@ Die Warnung arbeitet nach **Best Effort**. Aliasse, Weiterleitungen, nicht als E
 
 Eine erfolgreiche E-Mail wird als regulärer GLPI-Folgeeintrag mit Empfängern, vollständigem Betreff, Nachricht und sicheren Anhangslinks dargestellt. Dieser entsteht mit `_disablenotif=1`: Die SMTP-E-Mail ist die Zustellung an die Empfänger; der Folgeeintrag darf keine zusätzliche native E-Mail auslösen.
 
-Ohne gewählten Statuswechsel bleibt der aktuelle Ticketstatus bei Antworten und Notizen erhalten. Wartend und Gelöst erfordern die nativen Lebenszyklusrechte, Gelöst zusätzlich die einschlägigen Pflichtfelder. Hat sich der Ticketstatus seit dem Öffnen geändert, wird das veraltete Formular vor dem Versand abgewiesen. Fehler nach der Zustellung lösen keine SMTP-Wiederholung aus.
+Ohne gewählten Statuswechsel bleibt der aktuelle Ticketstatus bei Antworten und Notizen erhalten. Ob Wartend, Zugewiesen oder Gelöst verfügbar sind, hängt vom Modus und den GLPI-Rechten ab. Bei E-Mails legt Ticketmailer die native Lösung erst nach Versand und Eintrag im Verlauf an. Eine eigene Lösungsschaltfläche hat Ticketmailer nicht. Hat sich der Ticketstatus seit dem Öffnen geändert, wird das veraltete Formular vor dem Versand abgewiesen. Fehler nach der Zustellung lösen keine SMTP-Wiederholung aus.
 
 Interne Notizen sind native private Folgeeinträge ohne E-Mail-Empfängerfelder und Versand-Audit. **Native Benachrichtigungen für private Folgeeinträge können weiterhin gelten**, beschränkt auf berechtigte interne Benutzer. Keine vollständige Benachrichtigungsstille zusichern.
 
@@ -93,8 +95,8 @@ Scheitert die Dokumentverknüpfung nach dem Versand, wird ein Teilfehler gemelde
 
 Das Plugin speichert Empfängerlisten, Betreff, bereinigtes HTML/Klartext, Anhangsmetadaten, Auditstatus, Konfiguration und Benutzervorgaben in der GLPI-Datenbank. Dateien liegen unter `GLPI_PLUGIN_DOC_DIR/ticketmailer/`. Der aktuelle Code kann zusätzlich GLPI-Dokumentdatensätze für gesendete Dateien anlegen. Datenbank und relevante GLPI-Dateien in Backups aufnehmen. Es gibt keine automatische Ablauf- oder Aufbewahrungsbereinigung.
 
-Eine Deinstallation löscht die Plugin-Tabellen einschließlich Auditprotokoll. Deaktivieren erhält sie. Aufbewahrung und Export vor einer Deinstallation klären. Siehe [Installation und Entfernung](https://github.com/rgruenewald/glpi-plugins/wiki/Installation-DE).
+Eine Deinstallation löscht die Plugin-Tabellen einschließlich Auditprotokoll. Deaktivieren erhält sie. Aufbewahrung und Export vor einer Deinstallation klären. Siehe [Installation und Entfernung](https://github.com/rgruenewald/glpi-superpowers/wiki/Installation-DE).
 
 ## Prüfung im Betrieb
 
-Für Fehlerfälle die [Fehlerbehebung](https://github.com/rgruenewald/glpi-plugins/wiki/Fehlerbehebung-DE), für versionsabhängiges Verhalten die [Versionshinweise](https://github.com/rgruenewald/glpi-plugins/wiki/Versionshinweise-DE) verwenden. Fehlermeldungen mit Versionen, Audit-ID/-Status und bereinigten Reproduktionsschritten melden, niemals mit SMTP-Zugangsdaten oder echten Kundennachrichten.
+Für Fehlerfälle die [Fehlerbehebung](https://github.com/rgruenewald/glpi-superpowers/wiki/Fehlerbehebung-DE), für versionsabhängiges Verhalten die [Versionshinweise](https://github.com/rgruenewald/glpi-superpowers/wiki/Versionshinweise-DE) verwenden. Fehlermeldungen mit Versionen, Audit-ID/-Status und bereinigten Reproduktionsschritten melden, niemals mit SMTP-Zugangsdaten oder echten Kundennachrichten.

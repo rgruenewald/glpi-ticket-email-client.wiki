@@ -1,6 +1,6 @@
 # Troubleshooting
 
-[Home](https://github.com/rgruenewald/glpi-plugins/wiki/Home) · [Deutsch](https://github.com/rgruenewald/glpi-plugins/wiki/Fehlerbehebung-DE) · [Administrator guide](https://github.com/rgruenewald/glpi-plugins/wiki/Administrator-Guide-EN)
+[Home](https://github.com/rgruenewald/glpi-superpowers/wiki/Home) · [Deutsch](https://github.com/rgruenewald/glpi-superpowers/wiki/Fehlerbehebung-DE) · [Administrator guide](https://github.com/rgruenewald/glpi-superpowers/wiki/Administrator-Guide-EN)
 
 ## First: establish the delivery outcome
 
@@ -24,7 +24,7 @@ With **New email**, the ticket may already exist even if delivery never started.
 3. Check entity/profile reply policy and global button visibility. A promoted or redirected native Answer may replace the separate entry point.
 4. Reload after permission or configuration changes. Changing visibility does not bypass rights.
 
-If **Solved** is disabled, check status-transition rights, required fields and whether the ticket is already solved or closed. Do not change profile rights merely to bypass a correct lifecycle restriction.
+To email a solution, choose **Status afterwards → Solved** in the dock. There is no separate Ticketmailer Solution button. If **Solved** is unavailable, check status-transition rights, required fields and whether the ticket is already solved or closed. Do not change profile rights merely to bypass a correct lifecycle restriction.
 
 ## Create ticket opens email or blocks creation
 
@@ -36,7 +36,7 @@ Check **Ticket creation** for the active entity and profile, not the reply polic
 - **No recipient:** ticket replies accept To, CC or BCC. New conversations require a To recipient.
 - **Subject/body required:** provide a human subject and non-empty message. Hidden fields still need valid values.
 - **Followup source unavailable:** select an active source that permits followups, or clear the optional selection.
-- **Ticket status changed:** reload the dialog, review the current state and reapply the intended transition. A stale form is not sent.
+- **Ticket status changed:** reload the form, review the current state and reapply the intended transition. A stale form is not sent.
 - **Mailbox warning:** verify the matching active collector login. Confirm the override only if delivery to it is intentional.
 - **Attachment too large or inaccessible:** reduce the combined size, check GLPI/PHP upload limits and verify access to the selected document. Removed or unreadable documents cannot be reused.
 
@@ -67,8 +67,8 @@ Since 2.6.2, new uploads are saved as selectable ticket documents after sending.
 - Without an explicit transition, 2.6.1 and later preserve status for replies and notes. Older code can behave differently.
 - A solution template copies text to the clipboard. Paste it into the editor. Only **Status afterwards → Solved** requests the status change.
 - Email followups suppress native notification delivery. Internal notes can still trigger native private-followup notifications.
-- Full BCC visibility in the timeline and audit is intentional; see the [privacy policy](https://github.com/rgruenewald/glpi-plugins/wiki/Administrator-Guide-EN#privacy-retention-and-uninstall).
+- Full BCC visibility in the timeline and audit is intentional; see the [privacy policy](https://github.com/rgruenewald/glpi-superpowers/wiki/Administrator-Guide-EN#privacy-retention-and-uninstall).
 
 ## Report a bug
 
-Include plugin/GLPI/PHP versions, active profile/entity context, reproduction steps with synthetic data, expected/actual result, audit ID/status and whether SMTP delivery occurred. Use [GitHub Issues](https://github.com/rgruenewald/glpi-plugins/issues). For security concerns, follow the [security policy](https://github.com/rgruenewald/glpi-plugins/blob/main/SECURITY.md) instead of publishing sensitive details.
+Include plugin/GLPI/PHP versions, active profile/entity context, reproduction steps with synthetic data, expected/actual result, audit ID/status and whether SMTP delivery occurred. Use [GitHub Issues](https://github.com/rgruenewald/glpi-superpowers/issues). For security concerns, follow the [security policy](https://github.com/rgruenewald/glpi-superpowers/blob/main/SECURITY.md) instead of publishing sensitive details.

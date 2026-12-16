@@ -1,8 +1,12 @@
 # Version notes
 
-[Home](https://github.com/rgruenewald/glpi-plugins/wiki/Home) · [Deutsch](https://github.com/rgruenewald/glpi-plugins/wiki/Versionshinweise-DE) · [Releases](https://github.com/rgruenewald/glpi-plugins/releases) · [Full changelog](https://github.com/rgruenewald/glpi-plugins/blob/main/plugins/ticketmailer/CHANGELOG.md)
+[Home](https://github.com/rgruenewald/glpi-superpowers/wiki/Home) · [Deutsch](https://github.com/rgruenewald/glpi-superpowers/wiki/Versionshinweise-DE) · [Releases](https://github.com/rgruenewald/glpi-superpowers/releases) · [Full changelog](https://github.com/rgruenewald/glpi-superpowers/blob/main/plugins/ticketmailer/CHANGELOG.md)
 
 These notes explain the behavior relevant to users and administrators since the previous wiki, which described 2.4.0. They are not a replacement for release artifacts or the full changelog. Check your installed version before assuming an unreleased feature is available.
+
+## Unreleased: replies in the ticket dock
+
+Email and native private notes use the same dock but keep separate text. The unified replies setting and public save without sending are gone. Choose status separately. To send a solution, choose **Solved** in Email mode instead of looking for a Ticketmailer Solution button.
 
 ## 3.0.0: GLPI 12 required
 

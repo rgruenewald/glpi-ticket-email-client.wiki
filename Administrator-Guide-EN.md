@@ -1,6 +1,6 @@
 # Administrator guide
 
-[Home](https://github.com/rgruenewald/glpi-plugins/wiki/Home) · [Deutsch](https://github.com/rgruenewald/glpi-plugins/wiki/Administratorhandbuch-DE) · [Installation](https://github.com/rgruenewald/glpi-plugins/wiki/Installation-EN) · [User guide](https://github.com/rgruenewald/glpi-plugins/wiki/User-Guide-EN)
+[Home](https://github.com/rgruenewald/glpi-superpowers/wiki/Home) · [Deutsch](https://github.com/rgruenewald/glpi-superpowers/wiki/Administratorhandbuch-DE) · [Installation](https://github.com/rgruenewald/glpi-superpowers/wiki/Installation-EN) · [User guide](https://github.com/rgruenewald/glpi-superpowers/wiki/User-Guide-EN)
 
 ## Scope and permissions
 
@@ -18,7 +18,7 @@ Changing a sender entity rebuilds entity-specific defaults while preserving the 
 
 ## Global and entity settings
 
-Open the plugin configuration from GLPI plugin administration. Use **Save global settings** for **Replies and timeline**, ticket actions and email dialog controls. Under **Template by entity**, save each assignment separately. Choose **Inherit from parent** to use the parent entity’s template.
+Open the plugin configuration from GLPI plugin administration. Use **Save global settings** for **Replies and timeline**, ticket actions and email editor controls. Under **Template by entity**, save each assignment separately. Choose **Inherit from parent** to use the parent entity’s template.
 
 **Edit and save one section at a time.** Saving discards unsaved changes in other sections.
 
@@ -54,6 +54,8 @@ Policies are evaluated for the ticket’s entity and active profile. Precedence 
 
 Ticketmailer replaces native actions only through supported GLPI hooks. It neither patches core nor hides the native reply through DOM or CSS.
 
+Email and Internal note share the ticket dock without a separate setting or another plugin. The two texts stay separate and are not saved as drafts. Ticketmailer requires a recipient for email and cannot save a public entry without sending. Task and Document use native GLPI forms. Native actions, including Solution, depend on GLPI permissions.
+
 ## Templates, signatures and followup source
 
 Answer and solution templates copy text to the clipboard. Selecting one changes neither the email editor content nor the status.
@@ -75,7 +77,7 @@ The mailbox guard is **best effort**: aliases, forwarding, non-email logins, ina
 
 A successful email is represented by a standard GLPI followup containing recipients, full subject, message and secure attachment links. The followup is created with `_disablenotif=1`: the composed SMTP email is the recipient delivery, and the followup must not fan out another native email.
 
-Without a requested transition, replies and notes preserve the current ticket status. Waiting and Solved transitions require native lifecycle rights; Solved also requires the relevant mandatory fields. A stale form whose ticket status has changed is rejected before sending. An error after delivery is reported without an SMTP retry.
+Without a requested transition, replies and notes preserve the current ticket status. Waiting, assigned and solved depend on mode and native lifecycle rights. For email, Ticketmailer adds the native solution only after delivery and timeline recording, not via a separate plugin button. A stale form whose ticket status has changed is rejected before sending. An error after delivery is reported without an SMTP retry.
 
 Internal notes are native private followups, without the email recipient fields or send audit. **Native private-followup notifications can still apply** to authorized internal users. Do not promise that notes generate no notifications at all.
 
@@ -93,8 +95,8 @@ A post-send document-link failure produces a partial-error result, keeps the exi
 
 The plugin stores recipient lists, subject, sanitized HTML/plain text, attachment metadata, audit status, configuration and preferences in GLPI’s database. Files are stored under `GLPI_PLUGIN_DOC_DIR/ticketmailer/`; current code can additionally create core GLPI document records for sent files. Include the relevant database and GLPI files in backups. No automatic expiry or retention cleanup is provided.
 
-Uninstalling drops plugin tables, including the audit log. Disabling retains them. Decide retention and export requirements before uninstalling. See [installation and removal](https://github.com/rgruenewald/glpi-plugins/wiki/Installation-EN).
+Uninstalling drops plugin tables, including the audit log. Disabling retains them. Decide retention and export requirements before uninstalling. See [installation and removal](https://github.com/rgruenewald/glpi-superpowers/wiki/Installation-EN).
 
 ## Operational checks
 
-Use [troubleshooting](https://github.com/rgruenewald/glpi-plugins/wiki/Troubleshooting-EN) for failures and the [version notes](https://github.com/rgruenewald/glpi-plugins/wiki/Version-Notes-EN) for version-specific behavior. Report bugs with versions, audit ID/status and sanitized reproduction steps, never SMTP credentials or real customer message contents.
+Use [troubleshooting](https://github.com/rgruenewald/glpi-superpowers/wiki/Troubleshooting-EN) for failures and the [version notes](https://github.com/rgruenewald/glpi-superpowers/wiki/Version-Notes-EN) for version-specific behavior. Report bugs with versions, audit ID/status and sanitized reproduction steps, never SMTP credentials or real customer message contents.

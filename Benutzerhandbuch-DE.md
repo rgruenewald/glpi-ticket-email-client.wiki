@@ -2,9 +2,9 @@
 
 # Benutzerhandbuch: GLPI Ticket Email Client
 
-[Dokumentationsstart](https://github.com/rgruenewald/glpi-plugins/wiki/Home) · [English](https://github.com/rgruenewald/glpi-plugins/wiki/User-Guide-EN) · [Installation und Administration](https://github.com/rgruenewald/glpi-plugins/wiki/Installation-DE)
+[Dokumentationsstart](https://github.com/rgruenewald/glpi-superpowers/wiki/Home) · [English](https://github.com/rgruenewald/glpi-superpowers/wiki/User-Guide-EN) · [Installation und Administration](https://github.com/rgruenewald/glpi-superpowers/wiki/Installation-DE)
 
-Mit Ticketmailer schreiben Sie E-Mails aus einem Ticket, beginnen eine neue Unterhaltung oder erfassen eine interne Notiz direkt in GLPI. Ticketmailer 3.x benötigt GLPI 12.0.x und PHP ab 8.3. Die [Versionshinweise](https://github.com/rgruenewald/glpi-plugins/wiki/Versionshinweise-DE) helfen beim Vergleich mit Ihrer installierten Version.
+Mit Ticketmailer schreiben Sie E-Mails aus einem Ticket, beginnen eine neue Unterhaltung oder erfassen eine interne Notiz direkt in GLPI. Ticketmailer 3.x benötigt GLPI 12.0.x und PHP ab 8.3. Die [Versionshinweise](https://github.com/rgruenewald/glpi-superpowers/wiki/Versionshinweise-DE) helfen beim Vergleich mit Ihrer installierten Version.
 
 Die Bilder stammen als Beispiele aus der Testinstanz zu Version 2.4.0 mit synthetischen Tickets und Empfängern unter example.test. Sichtbare Aktionen und Felder hängen von Ihren Rechten und der Konfiguration ab. Je nach GLPI-Sprache und Konfiguration heißt die E-Mail-Aktion auch **Antworten**.
 
@@ -22,9 +22,9 @@ Die Bilder stammen als Beispiele aus der Testinstanz zu Version 2.4.0 mit synthe
 
 **Antworten** öffnet den E-Mail-Editor neben dem Ticketverlauf. Sie können beide Bereiche unabhängig voneinander scrollen. Ziehen Sie die Trennlinie oder verschieben Sie sie mit den Pfeiltasten. Ein Doppelklick oder die Eingabetaste stellt die ursprüngliche Aufteilung wieder her.
 
-Bei wenig Platz wechseln Sie zwischen **Verlauf** und **Entwurf**. Passt der Editor nicht in das Layout des Tickets, öffnet er sich als Dialog. Im angedockten Editor bleiben Ihre Eingaben mit **Editor ausblenden** auf der geöffneten Ticketseite erhalten. Mit **Eingaben verwerfen** löschen Sie sie nach Bestätigung. Laden Sie die Seite nicht neu, wenn Sie weiterschreiben möchten.
+Bei wenig Platz wechseln Sie zwischen Verlauf und Editor. Im angedockten Editor bleiben Ihre Eingaben mit **Editor ausblenden** auf der geöffneten Ticketseite erhalten. Mit **Eingaben verwerfen** löschen Sie sie nach Bestätigung. Laden Sie die Seite nicht neu, wenn Sie weiterschreiben möchten.
 
-![Früherer E-Mail-Dialog mit Empfängern, Ticketkennung im Betreff, Editor, Anhängen und Statusschaltern](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-plugins/images/current/compose-de.png)
+![Früherer E-Mail-Dialog mit Empfängern, Ticketkennung im Betreff, Editor, Anhängen und Statusschaltern](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-superpowers/images/current/compose-de.png)
 
 Fehlt die Aktion? Für eine E-Mail-Antwort benötigen Sie die zentrale GLPI-Oberfläche, Zugriff auf die Einheit, Lese- und Änderungsrechte am Ticket sowie das Recht, einen Folgeeintrag hinzuzufügen. Lassen Sie auch die Antwortrichtlinie prüfen. Im Self-Service bleibt die native GLPI-Antwort verfügbar, soweit Ihre Rechte dies erlauben.
 
@@ -77,27 +77,28 @@ Private Ticketbeiträge und deren Dokumente bleiben ausgeschlossen. Prüfen Sie 
 
 ## 3. Interne Notizen und Moduswechsel
 
-Wechseln Sie im Editor zu **Interne Notiz** oder öffnen Sie die Aktion direkt im Ticket als Dialog, um das native GLPI-Formular für private Ticketbeiträge zu verwenden. Es enthält keine Ticketmailer-Empfängerfelder und keine automatisch erzeugte E-Mail-Signatur. Schreiben Sie die Notiz, fügen Sie bei Bedarf Dateien hinzu, prüfen Sie die Statusoptionen und wählen Sie **Interne Notiz hinzufügen**. Die Empfängerprüfung beginnt beim direkten Einstieg erst, wenn Sie zu **E-Mail** wechseln.
+Wählen Sie **Interne Notiz** direkt im Ticket oder wechseln Sie im Editor zu dieser Option. Das native GLPI-Formular für private Ticketbeiträge öffnet sich im selben Bereich wie die E-Mail. Es enthält keine Ticketmailer-Empfängerfelder und keine automatisch erzeugte E-Mail-Signatur. Schreiben Sie die Notiz, fügen Sie bei Bedarf Dateien hinzu, prüfen Sie die Statusoptionen und wählen Sie **Interne Notiz hinzufügen**. Die Empfängerprüfung beginnt beim direkten Einstieg erst, wenn Sie zu **E-Mail** wechseln.
 
-![Früherer Dialog für eine interne Notiz mit nativem GLPI-Editor und der Aktion Hinzufügen](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-plugins/images/current/internal-note-de.png)
+![Früherer Dialog für eine interne Notiz mit nativem GLPI-Editor und der Aktion Hinzufügen](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-superpowers/images/current/internal-note-de.png)
 
 Die Notiz ist nach den nativen GLPI-Rechten und Sichtbarkeitsregeln privat. **Sie durchläuft weder den SMTP-Versand noch das Versandprotokoll von Ticketmailer. Die in GLPI konfigurierten Benachrichtigungen für Ticketbeiträge gelten jedoch weiterhin.** Eine private Notiz bedeutet deshalb nicht grundsätzlich, dass keine Benachrichtigungs-E-Mail entstehen kann.
 
 Beim Wechsel zwischen E-Mail und interner Notiz bleiben die Eingaben und Anhänge der beiden Formulare erhalten, solange der Editor auf der Seite bleibt. Das sind keine gespeicherten Entwürfe. Verlassen Sie sich nach Neuladen, Verlassen des Tickets oder Sitzungsende nicht auf eine Wiederherstellung.
 
-[Video: E-Mail → Interne Notiz → E-Mail](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-plugins/videos/switch-modes.mp4) (etwa 7 Sekunden, englische Oberfläche, ohne Ton).
+[Video: E-Mail → Interne Notiz → E-Mail](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-superpowers/videos/switch-modes.mp4) (etwa 7 Sekunden, englische Oberfläche, ohne Ton).
 
 *Die echte Bildschirmaufnahme zeigt, wie die Empfängerfelder im Notizmodus verschwinden und der E-Mail-Text beim Zurückwechseln wieder erscheint. Anfang und Ende sind gekürzt. Die Aufnahme läuft in Originalgeschwindigkeit und zeigt keinen Versand.*
 
 ## 4. Ticketstatus wählen
 
-Wenn die einheitliche Antwortfunktion aktiv ist, wählen Sie den Status direkt unter **Antworten**. Ohne Empfänger können Sie einen Beitrag ausdrücklich ohne E-Mail speichern. Er ist öffentlich. Für vertrauliche Informationen wählen Sie **Interne Notiz**.
+Wählen Sie den Status getrennt von der Art des Beitrags. Eine E-Mail braucht mindestens einen Empfänger. Auch mit leeren Empfängerfeldern können Sie in Ticketmailer keinen öffentlichen Beitrag ohne Versand speichern. Für einen privaten Beitrag wechseln Sie zu **Interne Notiz** und schreiben den Text dort.
 
-Prüfen Sie **Status danach**, bevor Sie die E-Mail senden oder die Notiz hinzufügen:
+Prüfen Sie **Status danach**, bevor Sie die E-Mail senden oder die Notiz hinzufügen. Die Auswahl hängt vom Modus, dem Ticketstatus und Ihren Rechten ab:
 
 - **Unverändert** behält den aktuellen Status bei, auch bei gelösten oder geschlossenen Tickets, sofern GLPI Folgeeinträge erlaubt.
 - **Wartend** kann bei E-Mails je nach Einheit und persönlichen Einstellungen vorausgewählt sein. Wählen Sie stattdessen **Unverändert**, wenn Sie den Status beibehalten möchten.
-- **Gelöst** ist beim Einstieg über **Lösung** vorausgewählt. GLPI prüft Rechte, Pflichtfelder und zulässige Statuswechsel. Eine Lösungsvorlage allein löst das Ticket nicht.
+- Mit **In Bearbeitung** wechseln Sie zum Status Zugewiesen, sofern GLPI das erlaubt.
+- Um eine Lösung per E-Mail zu schicken, wählen Sie **Gelöst**. Erst nach dem Versand und dem Eintrag im Verlauf legt Ticketmailer die Lösung in GLPI an. Eine eigene Lösungsschaltfläche gibt es in Ticketmailer nicht. Die Auswahl einer Vorlage allein löst das Ticket nicht.
 
 Hat sich der Status seit dem Öffnen geändert, laden Sie das Formular vor dem Senden neu. Statusänderungen erfolgen nach erfolgreichem Versand oder Anlegen der Notiz. Ein SMTP-Fehler ändert den Status nicht. Scheitert der Statuswechsel erst nach Zustellung, wird die E-Mail nicht erneut gesendet.
 
@@ -129,7 +130,7 @@ Ein vollständiger E-Mail-Versand erzeugt einen normalen öffentlichen Ticketbei
 
 Öffnen Sie im Ticket **Versandprotokoll** und wählen Sie einen Betreff. Die Detailansicht zeigt Protokoll, Versandinformationen und Dateien. Nur Ticketleser können Nachrichtendetails und gespeicherte ausgehende Anhänge öffnen. Dazu gehört auch die vollständige BCC-Liste.
 
-![Früheres Versanddetail mit vollständiger BCC-Liste, Nachricht und gespeichertem Anhang](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-plugins/images/current/sent-detail-de.png)
+![Früheres Versanddetail mit vollständiger BCC-Liste, Nachricht und gespeichertem Anhang](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-superpowers/images/current/sent-detail-de.png)
 
 Private Notizen bleiben native GLPI-Ticketbeiträge und erscheinen nicht als E-Mail-Einträge im Ticketmailer-Versandprotokoll.
 
@@ -139,7 +140,7 @@ Ist **Nur Ticketmailer** aktiv, wählen Sie **Ticket erstellen** statt **Neue E-
 
 Im Standardmodus wählen Sie **Helpdesk → Neue E-Mail**. In der englischen GLPI-Oberfläche heißt das Menü **Assistance → New email**. Diese Aktion ist etwas anderes als **Neue Konversation beginnen** in einer Ticketantwort.
 
-![Frühere Seite Neue E-Mail mit Absendereinheit, Empfängerfeldern, Editor und Senden](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-plugins/images/current/new-email-de.png)
+![Frühere Seite Neue E-Mail mit Absendereinheit, Empfängerfeldern, Editor und Senden](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-superpowers/images/current/new-email-de.png)
 
 1. Wählen Sie **Absender**. Die Liste enthält berechtigte Einheiten mit einer konfigurierten Absenderadresse.
 2. Geben Sie mindestens einen Empfänger in **An** ein. Ergänzen Sie Betreff, Nachricht und bei Bedarf Dateien.
@@ -162,11 +163,11 @@ Tritt nach der Ticketerstellung ein Fehler auf, prüfen Sie das erstellte Ticket
 
 Nennen Sie bei einer Fehlermeldung Ticketnummer, Zeitpunkt, angezeigtes Ergebnis und bereinigten Fehlertext. Veröffentlichen Sie keine SMTP-Zugangsdaten, echten Empfängerlisten oder privaten Ticketinhalte in öffentlichen Issues.
 
-[Installation und Administration](https://github.com/rgruenewald/glpi-plugins/wiki/Installation-DE) · [Sicherheitsrichtlinie](https://github.com/rgruenewald/glpi-plugins/blob/main/SECURITY.md) · [Zur Dokumentationsstartseite](https://github.com/rgruenewald/glpi-plugins/wiki/Home)
+[Installation und Administration](https://github.com/rgruenewald/glpi-superpowers/wiki/Installation-DE) · [Sicherheitsrichtlinie](https://github.com/rgruenewald/glpi-superpowers/blob/main/SECURITY.md) · [Zur Dokumentationsstartseite](https://github.com/rgruenewald/glpi-superpowers/wiki/Home)
 
 ## Weitere Hilfe
 
-- [Installation](https://github.com/rgruenewald/glpi-plugins/wiki/Installation-DE)
-- [Administratorhandbuch](https://github.com/rgruenewald/glpi-plugins/wiki/Administratorhandbuch-DE)
-- [Fehlerbehebung](https://github.com/rgruenewald/glpi-plugins/wiki/Fehlerbehebung-DE)
-- [Versionshinweise](https://github.com/rgruenewald/glpi-plugins/wiki/Versionshinweise-DE)
+- [Installation](https://github.com/rgruenewald/glpi-superpowers/wiki/Installation-DE)
+- [Administratorhandbuch](https://github.com/rgruenewald/glpi-superpowers/wiki/Administratorhandbuch-DE)
+- [Fehlerbehebung](https://github.com/rgruenewald/glpi-superpowers/wiki/Fehlerbehebung-DE)
+- [Versionshinweise](https://github.com/rgruenewald/glpi-superpowers/wiki/Versionshinweise-DE)
