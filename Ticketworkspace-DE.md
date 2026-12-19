@@ -1,30 +1,86 @@
 # Ticket Workspace
 
-[English](https://github.com/rgruenewald/glpi-superpowers/wiki/Ticketworkspace-EN) · [Alle Plugins](https://github.com/rgruenewald/glpi-superpowers/wiki/Home)
+[Startseite](https://github.com/rgruenewald/glpi-superpowers/wiki/Home) · [English](https://github.com/rgruenewald/glpi-superpowers/wiki/Ticketworkspace-EN) · [E-Mails & interne Notizen](https://github.com/rgruenewald/glpi-superpowers/wiki/Benutzerhandbuch-DE) · [Administratorhandbuch](https://github.com/rgruenewald/glpi-superpowers/wiki/Administratorhandbuch-DE)
 
-Ticket Workspace funktioniert eigenständig unter GLPI 12.0.x. Sie benötigen die zentrale Oberfläche und Leserechte für Tickets. Wählen Sie für Kurzmenü, Startoption und Ticketdetails zentrale Agentenprofile aus. **Nach der Installation sind alle Module ausgeschaltet.**
+**Ticket Workspace** macht das Finden, Sortieren und Bearbeiten von Tickets deutlich schneller und übersichtlicher — sowohl in der Ticketübersicht als auch im einzelnen Ticket.
 
-## Installieren und ausprobieren
+---
 
-Sichern Sie die Datenbank und die Plugindateien. Entpacken Sie das Verzeichnis ticketworkspace in das Pluginverzeichnis von GLPI. Prüfen Sie, ob `plugins/ticketworkspace/setup.php` vorhanden ist. Führen Sie im GLPI-Stammverzeichnis als Webserverbenutzer folgende Befehle aus. Ersetzen Sie ADMIN durch den Anmeldenamen eines GLPI-Administrators:
+## Für Agenten: Tägliche Ticketarbeit
 
-    php bin/console plugin:install ticketworkspace --username=ADMIN
-    php bin/console plugin:activate ticketworkspace
+### 1. Tickets in der Übersicht finden
 
-Öffnen Sie **Konfiguration → Plugins → Ticket Workspace** mit dem Recht, die Konfiguration zu ändern. Aktivieren Sie die Navigation, speichern Sie und laden Sie die Seite neu. Ein Klick auf das Logo in der zentralen Oberfläche sollte die Ticketliste öffnen. Starten Sie nach Änderungen auch dauerhaft laufende Hintergrundprozesse neu.
+![Ticket Workspace Übersicht mit kompakter oberer Navigation, gruppierten gespeicherten Suchen in der linken Seitenleiste, Schnellfiltern und aufgeräumter Ticketliste](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-superpowers/images/v3/workspace-overview-de.png)
 
-## Module auswählen
+#### Seitenleiste mit gruppierten Filtern
+Links neben der Ticketliste sind Filter übersichtlich in klappbare Gruppen gegliedert (z. B. **Meine Tickets**, **Alle Tickets**, **Braucht Aufmerksamkeit** und **Archiv**) — inklusive aktueller Ticketzahlen.
 
-- **Navigation:** Ausgewählte Agentenprofile erhalten zusätzliche Verknüpfungen. Mit der Startoption öffnet sich einmal pro Sitzung die Ticketliste statt des Dashboards. Direktlinks mit Abfrageparametern bleiben erhalten.
-- **Ticketübersicht:** Gruppen gespeicherter Suchen sind anfangs geöffnet. Der Browser merkt sich geschlossene Gruppen. Sie können alle Tickets durchsuchen oder die aktuelle Ansicht filtern, Filter zurücksetzen, Einheiten auswählen und die Ergebnisse bei Inaktivität aktualisieren. Wenn Ticket Workspace das Suchformular nicht erkennt, verwenden Sie die Filter von GLPI.
-- **Ticketdetails:** Agenten wechseln über **Ticketoptionen** zwischen den GLPI-Reitern. Erkennt Ticket Workspace die Reiter nicht, bleibt die normale Navigation sichtbar. Antworten, Aufgaben und Dokumente finden Sie direkt im Ticketverlauf. Das Menü übernimmt keine Aktionen aus Ticketmailer.
+- Klicken Sie auf einen Filter, um sofort zur jeweiligen Ansicht zu wechseln.
+- Über **Filter suchen** finden Sie Einträge in längeren Listen sofort.
+- Klappen Sie die Seitenleiste oben rechts ein oder ziehen Sie den rechten Rand auf die gewünschte Breite (Doppelklick setzt die Breite zurück). Ihr Browser merkt sich Ihre Einstellung.
 
-### Gespeicherte Ticketsuchen gruppieren
+#### Schnellsuche, Filter, Sortierung und Gruppierung
+- **Globale Suche (`Strg+K` / `⌘K`):** Springen Sie aus der kompakten Kopfleiste direkt zu Tickets oder Menüpunkten.
+- **Suchfeld:** Die Lupe durchsucht alle sichtbaren Tickets; der Trichter filtert nur die aktuelle Liste auf dem Bildschirm. Mit **×** leeren Sie das Feld.
+- **Schnellfilter:** Grenzen Sie die aktuelle Liste nach Status, Bearbeiter, Anforderer, Priorität oder Zeitraum ein. Einzelne Filter entfernen Sie per **×**, alle auf einmal über das **×** in der Leiste.
+- **Einheit wählen:** Filtern Sie über **Einheit suchen** nach Abteilung oder Standort. **×** zeigt wieder alle für Sie zugänglichen Einheiten.
+- **Sortieren & Gruppieren:** Sortieren Sie nach jedem Feld (erneuter Klick kehrt die Reihenfolge um) oder gruppieren Sie Tickets nach Status, Einheit, Bearbeiter, Anforderer, Priorität, Kategorie oder Datum. Ein Klick auf eine Gruppenüberschrift klappt die Zeilen ein oder aus.
+- **Eigene Suche speichern:** Stellen Sie Ihre Filter ein, klicken Sie auf den **Stern** neben dem Suchfeld, vergeben Sie einen Namen und klicken Sie auf **Speichern**. Ihre persönliche Suche erscheint unter **Meine Suchen**. Mit dem Stern in einer Zeile legen Sie Ihre Standardansicht fest; das Papierkorb-Symbol löscht nur die gespeicherte Suche (nie die Tickets).
 
-Tragen Sie die Gruppen als JSON ein. Ersetzen Sie die Beispielnummern durch lokale Such-IDs. Jede ID darf nur in einer Gruppe stehen. Die Null bei `landing` steht für die normale Ticketliste. Wählen Sie Gruppennamen, die alle Ticketleser der zentralen Oberfläche sehen dürfen. GLPI prüft weiterhin den Zugriff auf Suchen und Einheiten.
+#### Ticketliste & Schnellvorschau
+- Fahren Sie mit der Maus über eine Ticketzeile (oder nutzen Sie Tab / Antippen), um Beschreibung und Eckdaten direkt in einer Vorschaukarte zu sehen. **Esc** schließt die Vorschau.
+- Ein Klick auf die Zeile öffnet das Ticket. Farbige Punkte zeigen den Status auf einen Blick (Blau = *Neu*, Grün = *In Bearbeitung*, Gelb/Orange = *Wartend*). Beim Überfahren erscheint der vollständige Statustext.
+- Unten in der Fußzeile stellen Sie die Anzahl der Tickets pro Seite ein oder springen direkt zu einer anderen Seite.
 
-    {"landing":0,"groups":[{"label":"Support","ids":[101,102]}]}
+---
 
-## Plugin entfernen
+### 2. Im Ticket arbeiten
 
-Deaktivieren Sie Ticket Workspace, um die Einstellungen zu behalten. Die Deinstallation löscht die Einstellungen, nicht die gespeicherten Suchen in GLPI.
+![Ticket Workspace Detailansicht mit geöffneter Arbeitsliste links, übersichtlichem Verlauf in der Mitte und Details-Seitenleiste rechts](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-superpowers/images/v3/workspace-worklist-de.png)
+
+#### Mit der Arbeitsliste (Worklist) durch Tickets gehen
+Öffnen Sie ein Ticket aus der Übersicht und klicken Sie oben links auf **Arbeitsliste** (*Worklist*).
+
+- Die Arbeitsliste zeigt bis zu 100 Tickets Ihrer aktuellen Ergebnisseite, sodass Sie direkt zum nächsten Ticket wechseln können, ohne zurück zur Übersicht zu springen.
+- Suchen Sie nach Nummer oder Titel, filtern Sie nach Status, Zuweisung oder hoher Priorität und sortieren oder gruppieren Sie direkt in der Seitenleiste.
+- **Zuletzt geöffnet** listet bis zu zehn Tickets auf, die Sie in dieser Sitzung bereits geöffnet haben.
+- **Tipp:** Speichern oder senden Sie unfertige Antworten, Notizen oder Aufgaben, bevor Sie zu einem anderen Ticket wechseln.
+
+#### Ticketdaten bearbeiten
+- Klicken Sie direkt auf den **Tickettitel**, um ihn zu ändern (**Enter** speichert, **Esc** bricht ab).
+- Blenden Sie die rechte **Details**-Seitenleiste oben rechts ein oder aus oder ziehen Sie ihren Rand auf die gewünschte Breite.
+- **Automatisches Speichern:** Änderungen an Ticketfeldern (wie Status, Priorität, Kategorie oder beteiligten Personen) werden automatisch gespeichert — achten Sie auf die Bestätigung in der Kopfleiste. Antworten, interne Notizen, Aufgaben, Dokumente und Lösungen werden erst gespeichert, wenn Sie auf die jeweilige Schaltfläche klicken.
+- Technische Änderungsprotokolle sind standardmäßig ausgeblendet, damit der Verlauf ruhig bleibt. Bei Bedarf blenden Sie sie über **Verlaufsfilter → Verlauf** wieder ein.
+
+#### Antworten, Aufgaben, Dokumente und Weiterleitung
+- **Antworten & Interne Notiz:** Schreiben Sie E-Mails oder interne Notizen direkt unter dem Verlauf. Mit **−** minimieren Sie den Editor, mit **×** verwerfen Sie Änderungen. Details stehen im [Handbuch für E-Mails & interne Notizen](https://github.com/rgruenewald/glpi-superpowers/wiki/Benutzerhandbuch-DE).
+- **Aufgabe:** Neue Aufgaben sind standardmäßig privat. Beschreiben Sie die Aufgabe und legen Sie bei Bedarf über **Termin planen** Startzeit und Dauer fest. Ein Klick auf einen Eintrag unter **Offene Aufgaben** öffnet ihn zur Bearbeitung.
+- **Dokument:** Ziehen Sie eine Datei in das Upload-Feld, wählen Sie Sichtbarkeit und Kategorie und klicken Sie auf **Dokument hinzufügen**.
+- **Ticket weiterleiten (sofern für Sie freigegeben):** Klicken Sie in den Details auf **Einheit**, wählen Sie die Zieleinheit, ergänzen Sie optional eine interne Übergabenotiz und bestätigen Sie. Bei der Weiterleitung werden zugewiesene Personen und Gruppen entfernt und der Status auf **Neu** gesetzt, damit das Zielteam übernehmen kann.
+
+---
+
+## Für Administratoren
+
+Öffnen Sie **Konfiguration → Plugins → GLPI Superpowers**, klicken Sie auf die Kachel **Ticket Workspace**, konfigurieren Sie die folgenden Reiter und schalten Sie das Modul ein. Laden Sie geöffnete Seiten danach neu.
+
+### Zugriff & Ansichten
+- **Ticketübersicht** und **Ticketdetails** werden getrennt konfiguriert. Wählen Sie je Reiter **Ticket Workspace** oder **GLPI Standard** und weisen Sie berechtigte Zentral-Profile zu (GLPI prüft Ticket-Leserechte weiterhin selbstständig).
+- Ein Wechsel zurück auf **GLPI Standard** oder das Ausschalten des Moduls behält alle Suchgruppen, Voreinstellungen und Profilzuordnungen.
+- Die kompakte obere Navigationsleiste, Schnellzugriffe, Logo und Agentenstartseite richten Sie unter [Navigation & Erscheinungsbild](https://github.com/rgruenewald/glpi-superpowers/wiki/Administratorhandbuch-DE#module-einrichten) ein.
+
+### Seitenleiste & Standardfilter
+- Unter **Ticketübersicht → Seitenleiste** konfigurieren Sie kompaktes Layout, Tabs, Live-Zähler, den Schwellenwert für das Suchfeld (Standard: 8 Einträge) und das Merken von Breite/Sichtbarkeit pro Browser.
+- **Mini-Dashboard anzeigen** schaltet die farbige GLPI-Statusleiste über der Ticketliste ein oder aus (ändert den GLPI-Systemstandard; persönliche Benutzereinstellungen haben Vorrang).
+- **Suchfilter:** Aktivieren oder deaktivieren Sie einzelne der vier Standardgruppen oder 18 Voreinstellungen (11 sind anfangs aktiv; *Geschlossen* startet aus). Ziehen Sie die Griffe (oder nutzen Sie `Alt + ↑/↓`), um Einträge innerhalb einer Gruppe zu sortieren.
+- **Geteilte GLPI-Suchen:** Ziehen Sie geteilte gespeicherte Ticketsuchen per Drag-and-drop oder **+** in Standard- oder eigene Gruppen. **×** entfernt nur die Gruppenzuordnung.
+  - **Warnung:** Unter **Geteilte GLPI-Suchen verwalten** löscht **Dauerhaft löschen** die geteilte Suche samt Alarmen für alle Benutzer (erfordert Löschrecht; Tickets bleiben erhalten).
+  - Alternativ bearbeiten Sie **Suchfilter (JSON)** direkt (jede Such-ID darf nur einer Gruppe angehören) und klicken auf **Speichern**:
+
+    ```json
+    {"groups":[{"label":"Support","ids":[101,102]}]}
+    ```
+
+### Ticketdetails & kontrollierte Weiterleitung
+- Unter **Ticket Workspace → Ticketdetails** schalten Sie Arbeitsliste, Verlaufslayout, standardmäßig private Aufgaben, die Aktionsleiste (direkte Schaltfläche, **…**-Menü oder ausgeblendet) sowie Reihenfolge und Sichtbarkeit der Feldgruppen. Pflichtfelder und Validierungsfehler bleiben immer erreichbar.
+- **Ticketweiterleitung:** Standardmäßig sind keine Profile berechtigt. Wählen Sie explizit Zentral-Profile aus, die offene Tickets an Einheiten außerhalb ihres eigenen Lesebereichs weiterleiten dürfen. Dies gewährt keine zusätzlichen Leserechte in Zieleinheiten. Prüfen Sie vor der Freigabe verknüpfte Assets, Verträge, Lieferanten, OLAs oder SLAs.

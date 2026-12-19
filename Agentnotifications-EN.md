@@ -1,32 +1,51 @@
 # Agent Notifications
 
-[Deutsch](https://github.com/rgruenewald/glpi-superpowers/wiki/Agentnotifications-DE) · [All plugins](https://github.com/rgruenewald/glpi-superpowers/wiki/Home)
+[Home](https://github.com/rgruenewald/glpi-superpowers/wiki/Home) · [Deutsch](https://github.com/rgruenewald/glpi-superpowers/wiki/Agentnotifications-DE) · [Ticket Workspace](https://github.com/rgruenewald/glpi-superpowers/wiki/Ticketworkspace-EN) · [Administrator guide](https://github.com/rgruenewald/glpi-superpowers/wiki/Administrator-Guide-EN)
 
-Agent Notifications sends email through the GLPI 12.0.x queue. Each message contains a subject and a ticket link, without ticket text or attachments.
+**Agent Notifications** lets support agents choose for themselves when they want a short email alert about ticket activity — such as a new ticket, a customer reply, or a new assignment.
 
-## Install and enable
+---
 
-**For an existing deployment, back up files and data and plan an offline transition first.** Do not uninstall to upgrade. Agent Notifications reuses `glpi_plugin_agentnotifications_preferences` directly. It does not import from other tables or stop other senders.
+## For agents: Turn on your email alerts
 
-For a fresh install, extract `agentnotifications/` under `plugins/`. From the GLPI root as the web server user, replace ADMIN with a GLPI administrator login:
+All notifications are **off by default**, so you only receive the alerts you explicitly turn on.
 
-    php bin/console plugin:install agentnotifications --username=ADMIN
-    php bin/console plugin:activate agentnotifications
+1. Click your user avatar in the top-right corner and open **Preferences** (Personal settings).
+2. Open the **Ticket notifications** tab.
+3. For each entity (department), turn on the alerts you want:
+   - **New tickets** — a new ticket is created.
+   - **Replies to unassigned tickets** — a customer replies to a ticket that has no individual assignee yet.
+   - **Replies to assigned tickets** — a customer replies to a ticket assigned to you.
+   - **Ticket assignments** — you are newly assigned to a ticket.
 
-**Notifications start off.** Check GLPI email settings and queue processing. Open **Setup → Plugins → Agent Notifications** with configuration update permission.
+Changes take effect immediately. Child entities automatically inherit the settings from their parent entity unless you override them.
 
-Active Ticket mail rules for `new`, `add_followup` or `assign_user` block notifications, even if recipients differ. Review the listed rule IDs. If a rule is needed, leave notifications off in the plugin. The plugin never changes rules. Later conflicts also pause notifications.
+![Personal Ticket notifications tab in GLPI Preferences showing per-entity switches for all four notification types](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-superpowers/images/v3/agent-notifications-prefs-en.png)
 
-Select only central profiles authorized for incoming tickets. Enable notifications and save. Reload open pages and restart long-lived workers.
+**What you will receive:**
+- Each alert contains only the subject and a link to open the ticket — **no ticket text or attachments** are sent in the email.
+- You never receive alerts for your own actions, internal notes, or colleague replies.
 
-## Who receives notifications?
+---
 
-- New tickets and public external replies to tickets without assigned users go to the selected profiles in the entity.
-- External replies to assigned tickets go to the assigned users with notifications enabled.
-- Only newly assigned users receive assignment notices.
+## For administrators
 
-You do not receive notices for your own actions. Staff replies, private notes and suppressed events do not trigger notifications.
+Agent Notifications uses **GLPI’s native notification queue** and never delivers composed Ticketmailer emails.
 
-In **Preferences → Ticket notifications**, adjust all three options per entity. All three are initially selected. Child entities inherit the nearest override. **Restore inheritance** removes your override for that entity.
+### 1. Enable the module and select profiles
+1. Verify GLPI’s email configuration and queued-notification cron/automatic action.
+2. Open **Setup → Plugins → GLPI Superpowers** with configuration update permission.
+3. Open the **Agent notifications** tile and select only central profiles that are authorized to see incoming tickets.
+4. Wait for **Saved**, turn on the **Agent notifications** module switch, reload open pages, and restart long-lived workers if applicable.
 
-Test with a synthetic ticket and an isolated queue. Check recipients and language for `agentnotifications_new`. Deactivation retains settings and preferences. Uninstall deletes both. Messages already queued stay queued.
+Selecting a profile makes the **Ticket notifications** tab available in those users’ preferences without subscribing them automatically. Existing user preferences are preserved if you temporarily disable a profile or deactivate the module.
+
+> **Conflict notice:** Agent Notifications runs independently of native GLPI notification rules and never modifies them. If native GLPI rules send emails for the same events, opted-in agents may receive duplicate alerts. Review existing rules before rollout.
+
+### 2. Customize email templates
+GLPI Superpowers creates four GLPI ticket notification templates (one per event). Under each event, choose a template and click **Edit template** to customize its subject, plain text, and HTML translations in GLPI.
+
+- **Supported placeholders:** `##ticket.id##` and `##ticket.url##` (or none). Ticket body text, notes, and attachments are intentionally never passed to these templates.
+- **Language fallback:** German recipients receive the German translation when present; otherwise the default (English) translation is used. If no usable translation exists, a short fallback notice with the ticket link is sent.
+- **Shared templates:** Editing a template shared with native GLPI rules affects both. Clone the template first if you only want to customize one event.
+- **Upgrades & uninstall:** Updates preserve template edits. Deactivating retains settings and preferences; uninstalling removes plugin settings and user preferences (GLPI templates and already-queued messages remain intact).

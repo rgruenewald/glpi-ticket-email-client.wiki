@@ -1,30 +1,88 @@
 # Ticket Workspace
 
-[Deutsch](https://github.com/rgruenewald/glpi-superpowers/wiki/Ticketworkspace-DE) · [All plugins](https://github.com/rgruenewald/glpi-superpowers/wiki/Home)
+[Home](https://github.com/rgruenewald/glpi-superpowers/wiki/Home) · [Deutsch](https://github.com/rgruenewald/glpi-superpowers/wiki/Ticketworkspace-DE) · [Email & Internal Notes](https://github.com/rgruenewald/glpi-superpowers/wiki/User-Guide-EN) · [Administrator guide](https://github.com/rgruenewald/glpi-superpowers/wiki/Administrator-Guide-EN)
 
-Ticket Workspace works independently on GLPI 12.0.x. It requires the central interface and permission to view tickets. Select central agent profiles for shortcuts, landing and ticket details. **All modules are off on a new installation.**
+**Ticket Workspace** makes finding, sorting, and working through tickets faster and clearer — both in the ticket overview and inside individual tickets.
 
-## Install and try one module
+*Prefer a quick video tour? [Watch the 1-minute interactive walkthrough (MP4, English voiceover)](https://github.com/rgruenewald/glpi-superpowers/raw/main/plugins/superpowers/assets/readme/superpowers-tour.mp4).*
 
-Back up the database and plugin files. Place the extracted ticketworkspace directory under GLPI’s plugins directory. Check that `plugins/ticketworkspace/setup.php` exists. From the GLPI root, run as the web server user, replacing ADMIN with a GLPI administrator login:
+---
 
-    php bin/console plugin:install ticketworkspace --username=ADMIN
-    php bin/console plugin:activate ticketworkspace
+## For agents: Everyday ticket work
 
-Open **Setup → Plugins → Ticket Workspace** with permission to update configuration. Enable Navigation, save and reload GLPI. In the central interface, click the logo: the ticket list should open. Restart long-running workers after configuration changes.
+### 1. Finding tickets in the overview
 
-## Choose what changes
+![Ticket Workspace overview showing compact top navigation, grouped saved searches in the left sidebar, quick filters, and a clean ticket list](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-superpowers/images/v3/workspace-overview-en.png)
 
-- **Navigation:** Selected central agent profiles also get shortcuts. Enable the separate landing option to open tickets instead of the dashboard once per session. Direct links with query parameters are preserved.
-- **Ticket overview:** Expand or collapse groups of saved searches. Groups start expanded and the browser remembers collapsed groups. Search all tickets or filter the current view, reset filters, select entities and refresh idle results. If Ticket Workspace cannot read the search form, use GLPI’s filters.
-- **Ticket details:** Agents use **Ticket options** to switch between GLPI tabs. If Ticket Workspace cannot identify the tabs, GLPI’s navigation stays visible. Use the timeline for replies, tasks and documents. The menu does not duplicate Ticketmailer actions.
+#### Saved-search sidebar
+On the left side of the ticket list, filters are grouped into collapsible sections (such as **My tickets**, **All tickets**, **Needs attention**, and **Archive**) with live counts.
 
-### Group saved ticket searches
+- Click any filter to switch views immediately.
+- Use **Find a filter** to search long filter lists quickly.
+- Collapse the sidebar with the top-right toggle, or drag its right edge to resize it (double-click the edge to reset the width). Your browser remembers your width and collapsed groups.
 
-Enter JSON under **Saved ticket searches**. Replace the example IDs with local search IDs, using each in only one group. Zero as the landing value means the native ticket list. Use group names suitable for all central ticket viewers. GLPI still controls access to searches and entities.
+#### Quick search, filters, sorting, and grouping
+- **Global search (`Ctrl+K` / `⌘K`):** Jump to any ticket or menu item from the compact header.
+- **Search box:** The magnifying glass searches all visible tickets; the funnel narrows only the list currently on screen. Click **×** to clear.
+- **Quick filters:** Narrow the current list by status, assignee, requester, priority, or date range. Click **×** on an active filter chip to remove it, or **×** on the toolbar to clear all quick filters.
+- **Entity picker:** Filter by department or entity using **Find entity**. Click **×** to show all entities you have access to.
+- **Sort & Group:** Sort by any field (click again to reverse) or group tickets by status, entity, assignee, requester, priority, category, or date. Click a group heading to collapse or expand it.
+- **Save your own search:** Apply your filters, click the **star** next to the search box, enter a name, and click **Save**. Your personal search appears under **My searches**. Click the star inside a row to make it your default view; click the trash icon to delete a personal search (tickets are never deleted).
 
-    {"landing":0,"groups":[{"label":"Support","ids":[101,102]}]}
+#### Ticket list & quick preview
+- Hover over a ticket row (or press Tab / tap on touchscreens) to preview the ticket description and key details without opening it. Press **Esc** to close the preview.
+- Click a row to open the ticket. Status dots show the status at a glance (blue = *New*, green = *In progress*, amber = *Pending*). Hover over the dot for the full status label.
+- Use the footer at the bottom to change how many tickets appear per page or jump between pages.
 
-## Remove the plugin
+---
 
-Deactivate Ticket Workspace to keep its configuration. Uninstalling deletes its settings, not GLPI’s saved searches.
+### 2. Working inside a ticket
+
+![Ticket Workspace detail view with the slide-out Worklist open on the left, clean conversation timeline in the center, and Details sidebar on the right](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-superpowers/images/v3/workspace-worklist-en.png)
+
+#### Step through tickets with the Worklist
+Open a ticket from the overview and click **Worklist** in the top-left header.
+
+- The Worklist shows up to 100 tickets from your current results page so you can move to the next ticket without going back to the list.
+- Search by ticket number or title, filter by status, assignment, or high priority, and sort or group right inside the drawer.
+- **Recently opened** lists up to ten tickets you opened during this session.
+- **Tip:** Always finish or save unsent replies, notes, or tasks before switching to another ticket.
+
+#### Editing ticket details
+- Click the **ticket title** to edit it inline (**Enter** saves, **Esc** cancels).
+- Toggle the right-hand **Details** sidebar from the top-right header, or drag its edge to resize.
+- **Auto-save:** Changes to ticket fields (like status, priority, category, or people) save automatically — watch the confirmation in the header. Replies, internal notes, tasks, documents, and solutions are only saved when you click their save/send button.
+- Technical change logs are hidden by default to keep the conversation clean. Show them anytime under **Timeline filter → History**.
+
+#### Replies, tasks, documents, and transfers
+- **Reply & Internal note:** Compose emails or private notes directly below the timeline. Use **−** to minimize and **×** to discard. See the [Email & Internal Notes guide](https://github.com/rgruenewald/glpi-superpowers/wiki/User-Guide-EN).
+- **Task:** New tasks are private by default. Add a description and optionally choose **Schedule a date** for a start time and duration. Click any row in **Open tasks** to edit it.
+- **Document:** Drag and drop a file into the upload area, choose visibility/category, and click **Add document**.
+- **Transfer ticket (if enabled for you):** Click **Entity** in the Details sidebar, pick a destination entity, optionally add a private handover note, and confirm. Transferring clears individual/group assignments and sets the status to **New** for the receiving team.
+
+---
+
+## For administrators
+
+Open **Setup → Plugins → GLPI Superpowers**, click the **Ticket Workspace** tile, configure the tabs below, and enable the module switch. Reload open pages after changes.
+
+### Access & views
+- **Ticket overview** and **Ticket details** are configured independently. Choose **Ticket Workspace** or **GLPI standard** per tab and assign eligible central profiles (ticket read access is still enforced by GLPI).
+- Switching back to **GLPI standard** or turning off the module preserves all search groups, presets, and profile assignments.
+- Configure the compact top navigation bar, shortcuts, logo, and agent start page under [Navigation & Appearance](https://github.com/rgruenewald/glpi-superpowers/wiki/Administrator-Guide-EN#configure-modules).
+
+### Overview sidebar & standard filters
+- Under **Ticket overview → Sidebar**, configure compact layout, tabs, live counts, filter-search threshold (default: 8 entries), and per-browser memory for width/visibility.
+- **Show mini dashboard** toggles GLPI’s colored status bar above the ticket list (this updates GLPI’s system default; personal user preferences still take precedence).
+- **Search filters:** Toggle any of the four preset groups or 18 built-in presets on or off (11 are enabled initially; *Closed* starts off). Drag handles (or use `Alt + ↑/↓`) to reorder entries within a group.
+- **Shared GLPI searches:** Drag or use **+** to assign shared GLPI saved ticket searches into preset or custom groups. **×** removes only the group assignment.
+  - **Warning:** Under **Manage shared GLPI searches**, **Delete permanently** removes the shared search and its alerts for all users (requires purge permission; tickets remain untouched).
+  - Alternatively, edit **Search filters (JSON)** directly (each search ID may belong to one group) and click **Save**:
+
+    ```json
+    {"groups":[{"label":"Support","ids":[101,102]}]}
+    ```
+
+### Ticket details & controlled transfer
+- Under **Ticket Workspace → Ticket details**, toggle the worklist, timeline layout, private-by-default tasks, action bar layout (direct button, **…** menu, or hidden), and field group order/visibility. Required fields and validation errors always remain accessible.
+- **Ticket transfer:** No profiles are authorized by default. Explicitly select central profiles allowed to transfer open tickets to entities outside their own read scope. This grants no extra read access to destination entities. Review linked assets, contracts, suppliers, OLAs, or SLAs before authorizing cross-entity transfers.

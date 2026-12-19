@@ -1,32 +1,51 @@
-# Agent Notifications
+# Agentenbenachrichtigungen (Agent Notifications)
 
-[English](https://github.com/rgruenewald/glpi-superpowers/wiki/Agentnotifications-EN) · [Alle Plugins](https://github.com/rgruenewald/glpi-superpowers/wiki/Home)
+[Startseite](https://github.com/rgruenewald/glpi-superpowers/wiki/Home) · [English](https://github.com/rgruenewald/glpi-superpowers/wiki/Agentnotifications-EN) · [Ticket Workspace](https://github.com/rgruenewald/glpi-superpowers/wiki/Ticketworkspace-DE) · [Administratorhandbuch](https://github.com/rgruenewald/glpi-superpowers/wiki/Administratorhandbuch-DE)
 
-Agent Notifications informiert Agenten per E-Mail über Tickets in GLPI 12.0.x. Die Nachrichten enthalten einen Betreff und einen Link zum Ticket, aber keinen Tickettext und keine Anhänge.
+Mit **Agentenbenachrichtigungen** entscheiden Support-Agenten selbst, bei welchen Ticket-Ereignissen sie einen kurzen E-Mail-Hinweis erhalten möchten — zum Beispiel bei neuen Tickets, Kundenantworten oder Zuweisungen.
 
-## Installieren und einschalten
+---
 
-**Bei einem Wechsel zuerst offline sichern und die Umstellung planen.** Deinstallieren Sie das bisherige Plugin nicht. Agent Notifications verwendet die vorhandene Tabelle `glpi_plugin_agentnotifications_preferences` direkt. Das Plugin übernimmt keine Daten aus anderen Tabellen und stoppt keine anderen Absender.
+## Für Agenten: Persönliche E-Mail-Hinweise einschalten
 
-Bei einer Neuinstallation entpacken Sie das Verzeichnis `agentnotifications/` unter `plugins/`. Führen Sie im GLPI-Stammverzeichnis als Webserverbenutzer folgende Befehle aus. Ersetzen Sie ADMIN durch den Anmeldenamen eines GLPI-Administrators:
+Alle Benachrichtigungen sind **standardmäßig ausgeschaltet**, sodass Sie nur die Hinweise erhalten, die Sie bewusst aktivieren.
 
-    php bin/console plugin:install agentnotifications --username=ADMIN
-    php bin/console plugin:activate agentnotifications
+1. Klicken Sie oben rechts auf Ihr Profilbild und öffnen Sie **Einstellungen** (Persönliche Einstellungen).
+2. Wechseln Sie in den Tab **Ticketbenachrichtigungen**.
+3. Aktivieren Sie pro Einheit (Abteilung) die gewünschten Hinweise:
+   - **Neue Tickets** — ein neues Ticket wird angelegt.
+   - **Antworten auf unzugewiesene Tickets** — ein Kunde antwortet auf ein Ticket, das noch niemandem persönlich zugewiesen ist.
+   - **Antworten auf zugewiesene Tickets** — ein Kunde antwortet auf ein Ihnen zugewiesenes Ticket.
+   - **Ticketzuweisungen** — ein Ticket wird Ihnen neu zugewiesen.
 
-**Der Versand bleibt zunächst aus.** Prüfen Sie die E-Mail-Einstellungen und die Verarbeitung der GLPI-Warteschlange. Öffnen Sie **Konfiguration → Plugins → Agent Notifications** mit dem Recht, die Konfiguration zu ändern.
+Änderungen wirken sofort. Untereinheiten übernehmen automatisch die Einstellung der nächsthöheren Einheit, solange Sie sie nicht separat überschreiben.
 
-Aktive E-Mail-Regeln für Tickets mit den Ereignissen `new`, `add_followup` oder `assign_user` blockieren den Versand, auch bei anderen Empfängern. Prüfen Sie die angezeigten Regel-IDs. Benötigen Sie eine dieser Regeln, lassen Sie den Versand im Plugin ausgeschaltet. Das Plugin ändert keine Regeln. Auch später auftretende Konflikte unterbrechen den Versand.
+![Tab Ticketbenachrichtigungen in den GLPI-Benutzereinstellungen mit Schaltern je Einheit für alle vier Ereignistypen](https://raw.githubusercontent.com/wiki/rgruenewald/glpi-superpowers/images/v3/agent-notifications-prefs-de.png)
 
-Wählen Sie nur zentrale Profile aus, die neue Tickets erhalten dürfen. Aktivieren Sie die Benachrichtigungen und speichern Sie. Laden Sie offene Seiten neu und starten Sie dauerhaft laufende Hintergrundprozesse neu.
+**Was Sie per E-Mail erhalten:**
+- Jede Benachrichtigung enthält nur den Betreff und einen direkten Link zum Ticket — **kein Tickettext und keine Anhänge** werden mitgesendet.
+- Für Ihre eigenen Aktionen, interne Notizen oder Antworten von Kollegen erhalten Sie keine E-Mails.
 
-## Wer erhält welche Nachricht?
+---
 
-- Neue Tickets und öffentliche externe Antworten auf Tickets ohne zugewiesenen Benutzer gehen an die ausgewählten Profile der jeweiligen Einheit.
-- Bei Tickets mit zugewiesenen Benutzern erhalten diese die externen Antworten, sofern ihre Benachrichtigungen aktiv sind.
-- Bei einer Zuweisung erhalten nur neu zugewiesene Benutzer eine Nachricht.
+## Für Administratoren
 
-Sie erhalten keine Nachricht über Ihre eigenen Aktionen. Interne Antworten, private Notizen und ausdrücklich unterdrückte Ereignisse lösen keine Benachrichtigungen aus.
+Agentenbenachrichtigungen nutzen die **native GLPI-Benachrichtigungswarteschlange** und versenden niemals in Ticketmailer verfasste E-Mails.
 
-Unter **Persönliche Einstellungen → Ticketbenachrichtigungen** können Sie die drei Fälle je Einheit ändern. Anfangs sind alle drei ausgewählt. Untereinheiten übernehmen die nächste übergeordnete Einstellung. **Vererbung wiederherstellen** entfernt die eigene Einstellung für diese Einheit.
+### 1. Modul aktivieren und Profile freigeben
+1. Prüfen Sie die GLPI-E-Mail-Einstellungen und die automatische Abarbeitung der Benachrichtigungswarteschlange.
+2. Öffnen Sie **Konfiguration → Plugins → GLPI Superpowers** mit Berechtigung zum Ändern der Konfiguration.
+3. Öffnen Sie die Kachel **Agentenbenachrichtigungen** und wählen Sie nur Zentral-Profile aus, die für eingehende Tickets berechtigt sind.
+4. Warten Sie auf **Gespeichert**, schalten Sie das Modul ein, laden Sie geöffnete Seiten neu und starten Sie ggf. langlebige Worker neu.
 
-Testen Sie mit einem Beispielticket und einer isolierten Warteschlange. Prüfen Sie Empfänger und Sprache beim Ereignis `agentnotifications_new`. Beim Deaktivieren bleiben die Einstellungen erhalten. Die Deinstallation löscht auch die persönlichen Einstellungen. Bereits eingereihte Nachrichten bleiben in der Warteschlange.
+Die Profilauswahl schaltet für diese Benutzer den Tab **Ticketbenachrichtigungen** frei, ohne sie automatisch anzumelden. Gespeicherte Benutzereinstellungen bleiben erhalten, wenn ein Profil oder das Modul vorübergehend deaktiviert wird.
+
+> **Hinweis zu Regelkonflikten:** Agentenbenachrichtigungen arbeiten unabhängig von nativen GLPI-Benachrichtigungsregeln und ändern diese nicht. Sind beide Systeme für dasselbe Ereignis aktiv, erhalten angemeldete Agenten unter Umständen doppelte E-Mails. Prüfen Sie bestehende Regeln vor dem Rollout.
+
+### 2. E-Mail-Vorlagen anpassen
+GLPI Superpowers legt vier GLPI-Ticketvorlagen an (eine pro Ereignis). Wählen Sie unter dem jeweiligen Ereignis eine Vorlage und klicken Sie auf **Vorlage bearbeiten**, um Betreff, Klartext und HTML direkt in GLPI anzupassen.
+
+- **Unterstützte Platzhalter:** `##ticket.id##` und `##ticket.url##` (oder keine). Ticketinhalte, Notizen und Anhänge werden bewusst nie an diese Vorlagen übergeben.
+- **Sprach-Fallback:** Deutschsprachige Empfänger erhalten die deutsche Übersetzung, sofern vorhanden; sonst greift die englische Standardübersetzung. Fehlt eine nutzbare Übersetzung, wird ein kurzer Hinweis mit Ticketlink versendet.
+- **Geteilte Vorlagen:** Änderungen an einer Vorlage, die auch von nativen GLPI-Regeln genutzt wird, wirken sich auf beide aus. Kopieren Sie die Vorlage vorab, wenn Sie nur ein Ereignis anpassen möchten.
+- **Updates & Deinstallation:** Updates bewahren Vorlagenänderungen. Deaktivieren behält Einstellungen und Präferenzen; Deinstallieren entfernt Plugin-Einstellungen und Benutzerpräferenzen (GLPI-Vorlagen und bereits eingereihte Mails bleiben erhalten).
